@@ -40,9 +40,9 @@
 	</form>
 {/snippet}
 
-<PageHeader title={data.plan.name} back="/workouts/plans" actions={headerActions} />
+<PageHeader width="narrow" title={data.plan.name} back="/workouts/plans" actions={headerActions} />
 
-<div class="mx-auto max-w-md px-4 space-y-4">
+<div class="page-narrow space-y-4">
 	{#if data.exercises.length > 0}
 		<form method="POST" action="?/startWorkout" use:enhance>
 			<Button type="submit" variant="primary" size="lg" full class="w-full">

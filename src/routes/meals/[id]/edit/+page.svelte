@@ -8,9 +8,9 @@
 
 <svelte:head><title>Edit {data.meal.name} · Fitness Tracker</title></svelte:head>
 
-<PageHeader title="Edit meal" back={`/meals/${data.meal.id}`} />
+<PageHeader width="narrow" title="Edit meal" back={`/meals/${data.meal.id}`} />
 
-<div class="mx-auto max-w-md px-4 pt-2">
+<div class="page-narrow pt-2">
 	{#key data.meal.id}
 		<MealForm
 			categories={data.categories}

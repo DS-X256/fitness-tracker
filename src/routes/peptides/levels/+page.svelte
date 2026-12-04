@@ -63,9 +63,9 @@
 
 <svelte:head><title>Estimated levels · Fitness Tracker</title></svelte:head>
 
-<PageHeader title="Levels" back="/peptides" />
+<PageHeader width="narrow" title="Levels" back="/peptides" />
 
-<div class="mx-auto max-w-md px-4 pb-8 space-y-5">
+<div class="page-narrow pb-8 space-y-5">
 	{#if !data.encryptionReady}
 		<Card><p class="text-sm text-[var(--color-text-muted)]">Set <code>PHOTO_ENCRYPTION_KEY</code> to enable peptide tracking.</p></Card>
 	{:else if !compound}

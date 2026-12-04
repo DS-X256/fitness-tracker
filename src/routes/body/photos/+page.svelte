@@ -65,7 +65,7 @@
 	{/snippet}
 </PageHeader>
 
-<div class="mx-auto max-w-md px-4 pb-4 space-y-4">
+<div class="page pb-4 space-y-4">
 	{#if !data.encryptionReady}
 		<Card>
 			<div class="flex items-start gap-2 text-sm text-[var(--color-danger)]">
@@ -95,7 +95,7 @@
 			{/if}
 		</EmptyState>
 	{:else}
-		<div class="grid grid-cols-2 gap-3">
+		<div class="grid grid-cols-2 gap-3 wide:grid-cols-3 split:grid-cols-4">
 			{#each data.photos as photo (photo.id)}
 				<div class="relative overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-surface-alt)]">
 					<button type="button" class="block w-full" aria-label={`View photo ${fmtDate(photo.date)}`} onclick={(e) => openLightbox(photo.id, e)}>

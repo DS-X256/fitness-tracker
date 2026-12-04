@@ -37,14 +37,14 @@
 	{/snippet}
 </PageHeader>
 
-<div class="mx-auto max-w-md px-4 space-y-4">
+<div class="page space-y-4">
 	<HintCard id="workouts-intro" icon="dumbbell">
 		Start a workout to log sets and weight. Save routines as <strong>Plans</strong>, and set
 		goals on <strong>Exercises</strong> to track them from Today.
 	</HintCard>
 
 	{#if data.pendingInvites.length > 0}
-		<div class="space-y-2">
+		<div class="grid grid-cols-1 gap-2 split:grid-cols-2">
 			{#each data.pendingInvites as invite (invite.memberId)}
 				<Card>
 					<div class="flex items-center gap-3">
@@ -89,7 +89,7 @@
 			description="Start your first session — your sets, weights, and progress build up here."
 		/>
 	{:else}
-		<div class="space-y-3">
+		<div class="grid grid-cols-1 gap-3 split:grid-cols-2">
 			{#each data.sessions as session (session.id)}
 				<Card href={`/workouts/${session.id}`}>
 					<div class="flex items-center justify-between">

@@ -18,15 +18,23 @@
 	}
 </script>
 
+<!-- One nav, two shapes. Phone: a bar along the bottom edge. Wide (unfolded foldable, tablet,
+     desktop): a full-height rail on the right edge. Both pad for the safe-area insets so nothing sits
+     under the home indicator, rounded corners or a sensor cut-out. -->
 <nav
-	class="sticky bottom-0 z-30 flex bg-[var(--color-surface)]/95 backdrop-blur-sm border-t border-[var(--color-border)] pb-[env(safe-area-inset-bottom)]"
+	aria-label="Main"
+	class="sticky bottom-0 z-30 flex bg-[var(--color-surface)]/95 backdrop-blur-sm border-t border-[var(--color-border)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]
+		wide:order-last wide:top-0 wide:h-dvh wide:w-[calc(5.5rem+env(safe-area-inset-right))] wide:shrink-0 wide:flex-col wide:justify-center wide:gap-1.5 wide:border-t-0 wide:border-l wide:pl-0 wide:pt-[env(safe-area-inset-top)]"
 >
 	{#each items as item (item.href)}
 		{@const active = isActive(item)}
 		<a
 			href={item.href}
-			class={`flex-1 flex flex-col items-center gap-0.5 py-2.5 text-xs font-medium transition-colors ${
-				active ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-muted)]'
+			aria-current={active ? 'page' : undefined}
+			class={`flex-1 flex flex-col items-center gap-0.5 py-2.5 text-xs font-medium transition-colors wide:flex-none wide:mx-2 wide:gap-1 wide:rounded-[var(--radius-md)] wide:py-2.5 ${
+				active
+					? 'text-[var(--color-accent)] wide:bg-[var(--color-accent)] wide:text-[var(--color-on-accent)]'
+					: 'text-[var(--color-text-muted)] wide:hover:bg-[var(--color-surface-alt)]'
 			}`}
 		>
 			<Icon name={item.icon} size={22} />

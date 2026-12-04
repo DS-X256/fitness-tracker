@@ -246,7 +246,7 @@
 
 <svelte:head><title>{formatDate(data.session.date)} · Workout</title></svelte:head>
 
-<PageHeader title={headerTitle} back="/workouts">
+<PageHeader width="narrow" title={headerTitle} back="/workouts">
 	{#snippet actions()}
 		<button
 			type="button"
@@ -280,7 +280,7 @@
 	{/snippet}
 </PageHeader>
 
-<div class="mx-auto max-w-md px-4 space-y-4">
+<div class="page-narrow space-y-4">
 	{#if restStarted}
 		{#key restKey}
 			<RestTimer targetSeconds={restTarget} />

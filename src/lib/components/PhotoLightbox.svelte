@@ -89,7 +89,7 @@
 		transition:fade={{ duration: scrimDur }}
 	>
 		<div
-			class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-b from-black/70 to-transparent px-3 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-6"
+			class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-b from-black/70 to-transparent pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[calc(0.75rem+env(safe-area-inset-top))] pb-6"
 		>
 			<div class="min-w-0">
 				<p class="text-sm font-medium text-white tabular-nums">{active ? fmtDate(active.date) : ''}</p>

@@ -57,12 +57,12 @@
 
 <svelte:head><title>{progress.exercise.name} · Exercises</title></svelte:head>
 
-<PageHeader
+<PageHeader width="narrow"
 	title={progress.exercise.brand ? `${progress.exercise.name} — ${progress.exercise.brand}` : progress.exercise.name}
 	back="/exercises"
 />
 
-<div class="mx-auto max-w-md px-4 space-y-4">
+<div class="page-narrow space-y-4">
 	{#if progress.exercise.muscleGroup}
 		<div>
 			<span

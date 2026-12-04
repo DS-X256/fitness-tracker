@@ -119,3 +119,27 @@ test('sampled pages and dialogs meet contrast requirements across every theme an
 		await page.keyboard.press('Escape');
 	}
 });
+test('nav is a bottom bar on phones (also sideways) and a right-hand rail on unfolded/wide screens', async ({ page }) => {
+	const navBox = async () => (await page.getByRole('navigation', { name: 'Main' }).boundingBox())!;
+	await page.goto('/');
+	let box = await navBox();
+	expect(box.y + box.height).toBeCloseTo(844, 0); expect(box.width).toBe(390);
+	await page.setViewportSize({ width: 932, height: 430 });
+	box = await navBox();
+	expect(box.y + box.height).toBeCloseTo(430, 0); expect(box.width).toBe(932);
+	for (const size of [{ width: 900, height: 640 }, { width: 640, height: 900 }]) {
+		await page.setViewportSize(size);
+		for (const route of ['/', '/body', '/assistant']) {
+			await page.goto(route);
+			box = await navBox();
+			expect(box.x + box.width).toBeCloseTo(size.width, 0); expect(box.height).toBeCloseTo(size.height, 0);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width);
+		}
+	}
+	for (const theme of ['light', 'dark', 'modern', 'retro', 'terminal', 'blossom', 'midnight', 'forest', 'ocean', 'rose', 'mono']) {
+		await page.evaluate((theme) => document.documentElement.dataset.theme = theme, theme);
+		await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
+		const results = await new AxeBuilder({ page }).include('nav').withRules(['color-contrast']).analyze();
+		expect(results.violations, theme + JSON.stringify(results.violations.map((v) => v.nodes.map((n) => ({ html: n.html, summary: n.failureSummary }))), null, 2)).toEqual([]);
+	}
+});

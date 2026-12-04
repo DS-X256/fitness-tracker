@@ -56,7 +56,7 @@
 	{/snippet}
 </PageHeader>
 
-<div class="mx-auto max-w-md px-4 space-y-6">
+<div class="page page-cols space-y-6">
 	{#if data.isOwner}
 		<HintCard id="shopping-intro" icon="cart">
 			Ingredients you send from a meal stay grouped under <strong>From your meals</strong>.
@@ -65,7 +65,7 @@
 	{/if}
 
 	{#if data.sharedWithMe.length > 0}
-		<div class="flex gap-2 overflow-x-auto pb-1">
+		<div class="span-all flex gap-2 overflow-x-auto pb-1">
 			<Chip selected={data.isOwner} onclick={() => goto('/shopping-list')}>Mine</Chip>
 			{#each data.sharedWithMe as shared (shared.ownerId)}
 				<Chip
@@ -78,65 +78,69 @@
 		</div>
 	{/if}
 
-	{#if isEmpty}
-		<EmptyState
-			icon="cart"
-			title="Your list is empty"
-			description="Open any meal and tap “Add ingredients” — or jot something down below."
-		>
-			{#if data.isOwner}
-				<Button href="/meals" variant="secondary">Browse meals</Button>
+	<div class="space-y-6">
+		{#if isEmpty}
+			<EmptyState
+				icon="cart"
+				title="Your list is empty"
+				description="Open any meal and tap “Add ingredients” — or jot something down below."
+			>
+				{#if data.isOwner}
+					<Button href="/meals" variant="secondary">Browse meals</Button>
+				{/if}
+			</EmptyState>
+		{:else}
+			{#if data.fromMeals.length > 0}
+				<section>
+					<h2 class="section-label mb-2 px-1">From your meals</h2>
+					<div class="space-y-2">
+						{#each data.fromMeals as item (item.id)}
+							<ShoppingItemRow {item} ownerId={data.ownerId} />
+						{/each}
+					</div>
+				</section>
 			{/if}
-		</EmptyState>
-	{:else}
-		{#if data.fromMeals.length > 0}
-			<section>
-				<h2 class="section-label mb-2 px-1">From your meals</h2>
-				<div class="space-y-2">
-					{#each data.fromMeals as item (item.id)}
-						<ShoppingItemRow {item} ownerId={data.ownerId} />
-					{/each}
-				</div>
-			</section>
-		{/if}
 
-		{#if data.manual.length > 0}
-			<section>
-				<h2 class="section-label mb-2 px-1">Other items</h2>
-				<div class="space-y-2">
-					{#each data.manual as item (item.id)}
-						<ShoppingItemRow {item} ownerId={data.ownerId} />
-					{/each}
-				</div>
-			</section>
-		{/if}
-	{/if}
-
-	<Card>
-		<form
-			method="POST"
-			action="?/addManualItem"
-			class="space-y-3"
-			use:enhance={() => {
-				return async ({ result, update }) => {
-					if (result.type === 'success') {
-						newName = '';
-						newBrand = '';
-					}
-					await update();
-				};
-			}}
-		>
-			<h2 class="section-label">Add an item</h2>
-			<input type="hidden" name="ownerId" value={data.ownerId} />
-			<TextField label="Name" name="name" placeholder="e.g. Oat milk" bind:value={newName} required />
-			<TextField label="Brand (optional)" name="brand" placeholder="e.g. Oatly" bind:value={newBrand} />
-			{#if form?.error}
-				<p class="text-sm text-[var(--color-danger)]">{form.error}</p>
+			{#if data.manual.length > 0}
+				<section>
+					<h2 class="section-label mb-2 px-1">Other items</h2>
+					<div class="space-y-2">
+						{#each data.manual as item (item.id)}
+							<ShoppingItemRow {item} ownerId={data.ownerId} />
+						{/each}
+					</div>
+				</section>
 			{/if}
-			<Button type="submit" variant="primary" size="md" full class="w-full">Add to list</Button>
-		</form>
-	</Card>
+		{/if}
+	</div>
+
+	<div class="split:sticky split:top-[calc(4.5rem+env(safe-area-inset-top))]">
+		<Card>
+			<form
+				method="POST"
+				action="?/addManualItem"
+				class="space-y-3"
+				use:enhance={() => {
+					return async ({ result, update }) => {
+						if (result.type === 'success') {
+							newName = '';
+							newBrand = '';
+						}
+						await update();
+					};
+				}}
+			>
+				<h2 class="section-label">Add an item</h2>
+				<input type="hidden" name="ownerId" value={data.ownerId} />
+				<TextField label="Name" name="name" placeholder="e.g. Oat milk" bind:value={newName} required />
+				<TextField label="Brand (optional)" name="brand" placeholder="e.g. Oatly" bind:value={newBrand} />
+				{#if form?.error}
+					<p class="text-sm text-[var(--color-danger)]">{form.error}</p>
+				{/if}
+				<Button type="submit" variant="primary" size="md" full class="w-full">Add to list</Button>
+			</form>
+		</Card>
+	</div>
 </div>
 
 {#if data.isOwner}

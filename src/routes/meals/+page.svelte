@@ -119,7 +119,7 @@
 
 <PageHeader title={data.isOwner ? 'Meals' : `${data.ownerUsername}'s meals`} actions={headerActions} />
 
-<div class="mx-auto max-w-md px-4 pb-6 space-y-3">
+<div class="page pb-6 space-y-3">
 	{#if data.isOwner}
 		<HintCard id="meals-intro" icon="meals">
 			Meals are your food library. Build one from ingredients, then log it to Today in a
@@ -185,7 +185,7 @@
 					<h2 class="section-label mb-2 px-1">
 						{group.name}
 					</h2>
-					<div class="space-y-2">
+					<div class="grid grid-cols-1 gap-2 split:grid-cols-2">
 						{#each group.meals as meal (meal.id)}
 							<Card href={mealHref(meal.id)}>
 								<div class="flex items-center gap-3">

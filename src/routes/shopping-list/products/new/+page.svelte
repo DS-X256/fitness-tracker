@@ -94,9 +94,9 @@
 	{/if}
 {/snippet}
 
-<PageHeader title="New product" back="/shopping-list/products" actions={headerActions} />
+<PageHeader width="narrow" title="New product" back="/shopping-list/products" actions={headerActions} />
 
-<div class="mx-auto max-w-md px-4 pt-2 space-y-5">
+<div class="page-narrow pt-2 space-y-5">
 	<Button variant="secondary" full class="w-full" onclick={() => (scanOpen = true)} disabled={scanBusy}>
 		<Icon name="scan" size={18} />
 		{scanBusy ? 'Looking up…' : 'Scan barcode'}

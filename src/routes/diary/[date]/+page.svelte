@@ -38,9 +38,9 @@
 
 <svelte:head><title>{dayLabel(data.date)} · Food diary</title></svelte:head>
 
-<PageHeader title="Food diary" back="/diary" />
+<PageHeader width="narrow" title="Food diary" back="/diary" />
 
-<div class="mx-auto max-w-md px-4 pb-4 space-y-5">
+<div class="page-narrow pb-4 space-y-5">
 	<!-- Day navigator -->
 	<div class="flex items-center justify-between gap-2">
 		<a

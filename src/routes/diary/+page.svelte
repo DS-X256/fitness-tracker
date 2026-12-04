@@ -22,22 +22,26 @@
 
 <PageHeader title="Food diary" back="/" />
 
-<div class="mx-auto max-w-md px-4 pb-4 space-y-2">
+<div class="page grid grid-cols-1 gap-2 pb-4 split:grid-cols-2">
 	{#if data.days.length === 0}
-		<EmptyState
-			icon="meals"
-			title="No days logged yet"
-			description="Each day you log food shows up here, ready to look back on — or fix if you forgot something."
-		/>
+		<div class="split:col-span-2">
+			<EmptyState
+				icon="meals"
+				title="No days logged yet"
+				description="Each day you log food shows up here, ready to look back on — or fix if you forgot something."
+			/>
+		</div>
 	{:else}
-		<AiInsightCard
-			title="Nutrition insights"
-			disclosure="Sends your recent calorie/macro averages and targets to Claude to generate this summary."
-			action="?/generateNutritionInsight"
-			insight={data.insight}
-			aiAvailable={data.aiAvailable}
-			buttonLabel="Generate insight"
-		/>
+		<div class="split:col-span-2">
+			<AiInsightCard
+				title="Nutrition insights"
+				disclosure="Sends your recent calorie/macro averages and targets to Claude to generate this summary."
+				action="?/generateNutritionInsight"
+				insight={data.insight}
+				aiAvailable={data.aiAvailable}
+				buttonLabel="Generate insight"
+			/>
+		</div>
 
 		{#each data.days as day (day.date)}
 			<Card href={`/diary/${day.date}`}>

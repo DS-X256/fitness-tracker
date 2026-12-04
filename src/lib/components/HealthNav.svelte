@@ -13,7 +13,7 @@
 	}
 </script>
 
-<div class="mx-auto max-w-md px-4 pt-1 pb-3">
+<div class="page-narrow pt-1 pb-3">
 	<div class="flex gap-1 rounded-[var(--radius-md)] bg-[var(--color-surface-alt)] p-1">
 		{#each tabs as tab (tab.href)}
 			<a

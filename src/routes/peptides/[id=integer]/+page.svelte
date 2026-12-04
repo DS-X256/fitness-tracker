@@ -80,7 +80,7 @@
 
 <svelte:head><title>{data.compound.name} · Peptides · Fitness Tracker</title></svelte:head>
 
-<PageHeader title={data.compound.name} back="/peptides">
+<PageHeader width="narrow" title={data.compound.name} back="/peptides">
 	{#snippet actions()}
 		<button
 			type="button"
@@ -93,7 +93,7 @@
 	{/snippet}
 </PageHeader>
 
-<div class="mx-auto max-w-md px-4 pb-8 space-y-5">
+<div class="page-narrow pb-8 space-y-5">
 	<!-- Identity -->
 	<Card>
 		<p class="text-xs text-[var(--color-text-muted)]">
