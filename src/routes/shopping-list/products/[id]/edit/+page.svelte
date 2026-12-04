@@ -11,9 +11,9 @@
 
 <svelte:head><title>Edit {data.product.name} · Fitness Tracker</title></svelte:head>
 
-<PageHeader title="Edit product" back="/shopping-list/products" />
+<PageHeader width="narrow" title="Edit product" back="/shopping-list/products" />
 
-<div class="mx-auto max-w-md px-4 pt-2 space-y-4">
+<div class="page-narrow pt-2 space-y-4">
 	{#key data.product.id}
 		<ProductForm
 			action="?/update"

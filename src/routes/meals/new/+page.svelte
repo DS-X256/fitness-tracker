@@ -49,9 +49,9 @@
 
 <svelte:head><title>New meal · Fitness Tracker</title></svelte:head>
 
-<PageHeader title="New meal" back="/meals" />
+<PageHeader width="narrow" title="New meal" back="/meals" />
 
-<div class="mx-auto max-w-md px-4 pt-2 space-y-5 pb-6">
+<div class="page-narrow pt-2 space-y-5 pb-6">
 	{#if imported}
 		<Card>
 			<h2 class="section-label mb-1">Imported from {host}</h2>

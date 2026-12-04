@@ -52,11 +52,11 @@
 
 <PageHeader title="Products" back="/shopping-list" actions={headerActions} />
 
-<div class="mx-auto max-w-md px-4 pb-4">
+<div class="page pb-4">
 	<TextField name="search" type="search" bind:value={search} placeholder="Search products or brands" class="mb-3" />
 
 	{#if data.products.length > 0}
-		<div class="space-y-2">
+		<div class="grid grid-cols-1 gap-2 split:grid-cols-2">
 			{#each data.products as product (product.id)}
 				<Card href={`/shopping-list/products/${product.id}/edit`}>
 					<span class="block truncate font-medium text-[var(--color-text)]">{product.name}</span>
@@ -91,7 +91,7 @@
 	{#if data.catalogMatches.length > 0}
 		<section class="mt-6">
 			<h2 class="section-label mb-2 px-1">From the catalog</h2>
-			<div class="space-y-2">
+			<div class="grid grid-cols-1 gap-2 split:grid-cols-2">
 				{#each data.catalogMatches as c (c.id)}
 					<Card class="flex items-center gap-2">
 						<div class="min-w-0 flex-1">

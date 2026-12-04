@@ -13,9 +13,9 @@
 
 <svelte:head><title>New plan · Fitness Tracker</title></svelte:head>
 
-<PageHeader title="New plan" back="/workouts/plans" />
+<PageHeader width="narrow" title="New plan" back="/workouts/plans" />
 
-<div class="mx-auto max-w-md px-4 pt-2">
+<div class="page-narrow pt-2">
 	<form
 		method="POST"
 		class="space-y-5"

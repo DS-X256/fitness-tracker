@@ -11,7 +11,14 @@ sessions and password hashing (`scrypt`) are hand-rolled in `src/lib/server/auth
 CSS v4, design tokens as CSS variables in `src/routes/layout.css`. Themes (Auto/Light/Dark plus
 Modern, Retro, Terminal, Blossom and palette templates) are `[data-theme='…']` token sets in that file, picked
 per-device in Settings (`$lib/utils/theme.ts`, mirrored by the pre-paint script in `app.html`) — style
-components only through the tokens, and a new token needs a default in the base block. No charting library — the
+components only through the tokens, and a new token needs a default in the base block. Layout is phone-first
+with one `wide:` variant (≥600 px wide **and** ≥500 px tall: unfolded foldable phones, tablets, desktop — a regular
+phone held sideways stays on the phone layout) and `split:` (≥760 px) for two columns, both `@custom-variant`s in
+`layout.css`. At `wide` the bottom nav (`BottomNav.svelte`, one DOM) becomes a rail on the right and pages widen:
+wrap a route's body in `.page` (overview; two columns via `.page-cols` with one wrapper per column and `.span-all`
+rows, or a `split:grid-cols-2` card grid), `.page-narrow` (forms/detail) or `.page-chat` (AI Coach), and pass the
+matching `width` to `PageHeader` — never a bare `mx-auto max-w-md px-4`. Those classes also pad for the left/right
+safe-area insets (`viewport-fit=cover`), so the app runs edge to edge. No charting library — the
 progress chart in `src/lib/components/workouts/ProgressChart.svelte` is hand-rolled inline SVG.
 
 ## Commands

@@ -20,6 +20,7 @@
 	let toolStatus = $state('');
 	let error = $state('');
 	let scrollEl = $state<HTMLElement | null>(null);
+	let inputEl = $state<HTMLTextAreaElement | null>(null);
 	let shareFeedback = $state<{ index: number; text: string } | null>(null);
 	let shareFeedbackTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -178,6 +179,16 @@
 		}
 	}
 
+	// Grow the composer with what's typed (capped by its max-h-32, then it scrolls) and shrink it back
+	// once a message is sent and `input` clears. offsetHeight − clientHeight adds the border back, since
+	// scrollHeight excludes it under border-box sizing.
+	$effect(() => {
+		void input;
+		if (!inputEl) return;
+		inputEl.style.height = 'auto';
+		inputEl.style.height = `${inputEl.scrollHeight + inputEl.offsetHeight - inputEl.clientHeight}px`;
+	});
+
 	// Open on the latest message, like any chat. A `?q=` link (e.g. "Ask the coach about this" on the
 	// peptide recap) prefills the box — never auto-sends, so the user can edit before spending a request.
 	onMount(() => {
@@ -196,7 +207,7 @@
 
 <svelte:head><title>AI Coach · Fitness Tracker</title></svelte:head>
 
-<PageHeader title="AI Coach">
+<PageHeader title="AI Coach" width="chat">
 	{#snippet actions()}
 		{#if data.aiAvailable && data.assistantEnabled && messages.length > 0}
 			<form
@@ -225,7 +236,7 @@
 </PageHeader>
 
 {#if !data.aiAvailable}
-	<div class="mx-auto max-w-md px-4 pb-4">
+	<div class="page-narrow pb-4">
 		<Card>
 			<div class="flex items-start gap-3">
 				<div class="mt-0.5 shrink-0 text-[var(--color-text-muted)]"><Icon name="sparkles" size={20} /></div>
@@ -239,7 +250,7 @@
 		</Card>
 	</div>
 {:else if !data.assistantEnabled}
-	<div class="mx-auto max-w-md px-4 pb-4 space-y-4">
+	<div class="page-narrow pb-4 space-y-4">
 		<Card>
 			<div class="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.09em] text-[var(--color-accent)] mb-2">
 				<Icon name="sparkles" size={14} />
@@ -267,8 +278,10 @@
 		</Card>
 	</div>
 {:else}
-	<div class="mx-auto flex w-full max-w-md flex-1 flex-col min-h-0">
-		<div bind:this={scrollEl} onscroll={onScroll} class="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3">
+	<!-- Chat column: phone width on a phone, a wider reading column on an unfolded foldable/tablet
+	     (matches .page-chat, which the header uses). Side padding clears the safe-area insets. -->
+	<div class="mx-auto flex w-full max-w-md wide:max-w-[50rem] flex-1 flex-col min-h-0">
+		<div bind:this={scrollEl} onscroll={onScroll} class="flex-1 min-h-0 overflow-y-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] wide:pl-[max(1.5rem,env(safe-area-inset-left))] wide:pr-6 py-4 space-y-3">
 			{#if messages.length === 0 && !streaming}
 				<div class="pt-6 space-y-4">
 					<div class="text-center space-y-1.5">
@@ -277,12 +290,12 @@
 						</div>
 						<p class="text-sm text-[var(--color-text-muted)]">Ask your coach anything about your training, diet, body, or peptides.</p>
 					</div>
-					<div class="space-y-2">
+					<div class="grid grid-cols-1 gap-2 split:grid-cols-2">
 						{#each SUGGESTIONS as s (s)}
 							<button
 								type="button"
 								onclick={() => send(s)}
-								class="w-full rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-left text-sm text-[var(--color-text)] hover:bg-[var(--color-surface-alt)]"
+								class="w-full h-full rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-left text-sm text-[var(--color-text)] hover:bg-[var(--color-surface-alt)]"
 							>
 								{s}
 							</button>
@@ -294,13 +307,13 @@
 			{#each messages as msg, i (i)}
 				{#if msg.role === 'user'}
 					<div class="flex justify-end">
-						<div class="max-w-[85%] rounded-[var(--radius-lg)] bg-[var(--color-accent)] px-3.5 py-2 text-[15px] text-[var(--color-on-accent)] whitespace-pre-line">
+						<div class="max-w-[85%] wide:max-w-[70%] rounded-[var(--radius-lg)] bg-[var(--color-accent)] px-3.5 py-2 text-[15px] text-[var(--color-on-accent)] whitespace-pre-line [overflow-wrap:anywhere]">
 							{msg.content}
 						</div>
 					</div>
 				{:else}
 					<div class="flex flex-col items-start gap-1">
-						<div class="max-w-[90%] rounded-[var(--radius-lg)] bg-[var(--color-surface)] border border-[var(--color-border)] px-3.5 py-2 text-[15px] text-[var(--color-text)] whitespace-pre-line">
+						<div class="max-w-[90%] rounded-[var(--radius-lg)] bg-[var(--color-surface)] border border-[var(--color-border)] px-3.5 py-2 wide:px-4 wide:py-3 text-[15px] wide:leading-relaxed text-[var(--color-text)] whitespace-pre-line [overflow-wrap:anywhere]">
 							<ChatText text={msg.content} />
 						</div>
 						<div class="flex items-center gap-2 px-1">
@@ -322,7 +335,7 @@
 
 			{#if streaming}
 				<div class="flex justify-start">
-					<div class="max-w-[90%] rounded-[var(--radius-lg)] bg-[var(--color-surface)] border border-[var(--color-border)] px-3.5 py-2 text-[15px] text-[var(--color-text)] whitespace-pre-line">
+					<div class="max-w-[90%] rounded-[var(--radius-lg)] bg-[var(--color-surface)] border border-[var(--color-border)] px-3.5 py-2 wide:px-4 wide:py-3 text-[15px] wide:leading-relaxed text-[var(--color-text)] whitespace-pre-line [overflow-wrap:anywhere]">
 						{#if liveThinking && !liveText}
 							<p class="text-[13px] italic text-[var(--color-text-muted)]">{liveThinking}</p>
 						{/if}
@@ -336,9 +349,12 @@
 			{/if}
 		</div>
 
-		<div class="shrink-0 border-t border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3">
+		<!-- Composer. On a phone the bottom nav sits under it and owns the home-indicator inset; on wide
+		     screens the nav is a side rail, so the composer clears that inset itself. -->
+		<div class="shrink-0 border-t border-[var(--color-border)] bg-[var(--color-bg)] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] wide:pl-[max(1.5rem,env(safe-area-inset-left))] wide:pr-6 pt-3 pb-3 wide:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
 			<div class="flex items-end gap-2">
 				<textarea
+					bind:this={inputEl}
 					bind:value={input}
 					onkeydown={onKeydown}
 					rows="1"

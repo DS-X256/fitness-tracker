@@ -41,9 +41,9 @@
 
 <svelte:head><title>Compare · Fitness Tracker</title></svelte:head>
 
-<PageHeader title="Compare" back="/peptides/photos" />
+<PageHeader width="narrow" title="Compare" back="/peptides/photos" />
 
-<div class="mx-auto max-w-md px-4 pb-4 space-y-4">
+<div class="page-narrow pb-4 space-y-4">
 	{#if data.photos.length < 2}
 		<EmptyState icon="camera" title="Need two photos" description="Add at least two progress photos to compare them.">
 			<Button href="/peptides/photos" variant="primary">Back to photos</Button>

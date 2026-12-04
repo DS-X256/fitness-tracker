@@ -45,7 +45,7 @@
 		oncancel={(event) => { event.preventDefault(); close(); }}
 		class="fixed inset-0 m-0 h-dvh w-full max-w-none max-h-none border-0 p-0 bg-transparent text-[var(--color-text)] backdrop:bg-transparent"
 	>
-		<div class="h-full flex items-end sm:items-center justify-center">
+		<div class="h-full flex items-end wide:items-center justify-center">
 			<button
 				type="button"
 				aria-label="Close dialog"
@@ -54,10 +54,10 @@
 				onclick={close}
 			></button>
 			<div
-				class="relative w-full sm:max-w-md max-h-[85vh] overflow-y-auto bg-[var(--color-surface)] rounded-t-[var(--radius-lg)] sm:rounded-[var(--radius-lg)] shadow-[var(--shadow-soft)] px-5 pt-2.5 sm:pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
+				class="relative w-full wide:max-w-md max-h-[85vh] overflow-y-auto bg-[var(--color-surface)] rounded-t-[var(--radius-lg)] wide:rounded-[var(--radius-lg)] shadow-[var(--shadow-soft)] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-2.5 wide:pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] wide:pb-5 wide:px-5"
 				transition:fly={{ y: reduceMotion ? 0 : 28, duration: sheetDur, easing: cubicOut }}
 			>
-				<div class="mx-auto mb-3 h-1 w-9 rounded-full bg-[var(--color-border)] sm:hidden" aria-hidden="true"></div>
+				<div class="mx-auto mb-3 h-1 w-9 rounded-full bg-[var(--color-border)] wide:hidden" aria-hidden="true"></div>
 				<div class="flex items-center justify-between mb-4">
 					<h2 id={titleId} class="text-lg text-[var(--color-text)]">{title}</h2>
 					<button

@@ -55,13 +55,13 @@
 	</Button>
 {/snippet}
 
-<PageHeader
+<PageHeader width="narrow"
 	title={meal.name}
 	back={isOwner ? '/meals' : `/meals?owner=${meal.userId}`}
 	actions={isOwner ? headerActions : undefined}
 />
 
-<div class="mx-auto max-w-md space-y-4 px-4 pb-6">
+<div class="page-narrow space-y-4 pb-6">
 	{#if meal.photoFilename}
 		{#if isOwner}
 			<button

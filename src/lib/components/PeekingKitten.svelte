@@ -42,7 +42,7 @@
 		type="button"
 		aria-label="Hide kittens"
 		onclick={() => (visible = false)}
-		class={`fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 w-52 ${side === 'left' ? 'left-2 -scale-x-100' : 'right-2'}`}
+		class={`fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] wide:bottom-[env(safe-area-inset-bottom)] z-40 w-52 ${side === 'left' ? 'left-[calc(0.5rem+env(safe-area-inset-left))] -scale-x-100' : 'right-[calc(0.5rem+env(safe-area-inset-right))] wide:right-[calc(6rem+env(safe-area-inset-right))]'}`}
 		transition:fly={{ y: reduceMotion ? 0 : 90, duration: reduceMotion ? 150 : 550, easing: backOut }}
 	>
 		<svg viewBox="0 0 230 110" class="hug w-full overflow-visible drop-shadow-[0_4px_10px_rgba(255,79,154,0.35)]" aria-hidden="true">

@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* Wide layout: an unfolded foldable phone, a tablet or a desktop window. Needs width AND height so a
+   regular phone held sideways (~930×430) keeps the phone layout. Below it: bottom nav, one narrow
+   column. At it: nav becomes a rail on the right, pages widen (see .page / .page-cols below).
+   `split` is the width from which a wide page also has room for two columns (a narrow unfolded
+   screen in portrait gets the rail and a wider single column, but not two cramped ones).
+   Both media queries are repeated in the .page block at the end of this file. */
+@custom-variant wide (@media (min-width: 600px) and (min-height: 500px));
+@custom-variant split (@media (min-width: 760px) and (min-height: 500px));
+
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
@@ -494,5 +503,56 @@
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--color-text-muted);
+	}
+}
+
+/* Page containers — every route wraps its body in one of these instead of `mx-auto max-w-md px-4`.
+   Phone: the classic 28rem column. Wide: .page grows for two-column overview pages (.page-cols, or a
+   `split:grid-cols-2` card grid), .page-narrow stays a readable single column (forms, detail pages),
+   .page-chat is the AI Coach conversation width. Side padding respects the left/right safe-area insets
+   so content clears rounded corners and sensor cut-outs when the device is held sideways. */
+@layer components {
+	.page,
+	.page-narrow,
+	.page-chat {
+		margin-inline: auto;
+		width: 100%;
+		max-width: 28rem;
+		padding-left: max(1rem, env(safe-area-inset-left));
+		padding-right: max(1rem, env(safe-area-inset-right));
+	}
+
+	@media (min-width: 600px) and (min-height: 500px) {
+		.page,
+		.page-narrow,
+		.page-chat {
+			max-width: 72rem;
+			padding-left: max(1.5rem, env(safe-area-inset-left));
+			/* The nav rail on the right already clears the right inset. */
+			padding-right: 1.5rem;
+		}
+		.page-narrow {
+			max-width: 46rem;
+		}
+		.page-chat {
+			max-width: 50rem;
+		}
+	}
+
+	@media (min-width: 760px) and (min-height: 500px) {
+		/* Two-column dashboards. Put each column's cards in one wrapper div (itself space-y-*) so the
+		   split is by meaning rather than by height; rows that belong across the top (title bar, intro
+		   hint) get .span-all. Vertical rhythm still comes from the container's space-y-* margins, so
+		   rows add no gap of their own and the phone layout (one stacked column) is unchanged. */
+		.page-cols {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 1.5rem;
+			row-gap: 0;
+			align-items: start;
+		}
+		.page-cols > .span-all {
+			grid-column: 1 / -1;
+		}
 	}
 }

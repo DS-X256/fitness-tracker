@@ -53,74 +53,78 @@
 	{/snippet}
 </PageHeader>
 
-<div class="mx-auto max-w-md px-4 pb-4 space-y-5">
+<div class="page page-cols pb-4 space-y-5">
 	{#if message}
-		<div class="rounded-[var(--radius-md)] bg-[var(--color-accent-soft)] px-4 py-2.5 text-sm text-[var(--color-text)]">{message}</div>
+		<div class="span-all rounded-[var(--radius-md)] bg-[var(--color-accent-soft)] px-4 py-2.5 text-sm text-[var(--color-text)]">{message}</div>
 	{/if}
 
-	<!-- Instance overview -->
-	<Card>
-		<h2 class="section-label mb-3">Instance</h2>
-		<div class="grid grid-cols-3 gap-3">
-			<StatCard label="Users" value={data.stats.users} />
-			<StatCard label="Meals" value={data.stats.meals} />
-			<StatCard label="Workouts" value={data.stats.workouts} />
-			<StatCard label="Photos" value={data.stats.photos} />
-			<StatCard label="Products" value={data.stats.products} />
-			<StatCard label="Catalog" value={data.stats.catalogProducts} />
-		</div>
-		<div class="mt-3 space-y-1 text-xs text-[var(--color-text-muted)]">
-			<p>Database {formatBytes(data.stats.dbBytes)} · Uploads {formatBytes(data.stats.uploadsBytes)}</p>
-			<p>
-				Photo encryption:
-				<span class={data.stats.photoEncryption ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'}>
-					{data.stats.photoEncryption ? 'enabled' : 'not configured'}
-				</span>
-				· Barcode cache: {data.stats.barcodeCache}
-			</p>
-			<p>App version {data.stats.appVersion}</p>
-		</div>
-	</Card>
-
-	<!-- Users -->
-	<div>
-		<div class="flex items-center justify-between mb-2 px-1">
-			<h2 class="section-label">Users ({data.users.length})</h2>
-			<button type="button" onclick={() => (createOpen = true)} class="text-xs text-[var(--color-accent)]">Add user</button>
-		</div>
-		<Card padded={false} class="divide-y divide-[var(--color-border)]">
-			{#each data.users as u (u.id)}
-				<button type="button" onclick={() => openManage(u)} class="w-full text-left flex items-center gap-3 px-4 py-3 hover:bg-[var(--color-surface-alt)]">
-					<div class="flex-1 min-w-0">
-						<p class="text-sm text-[var(--color-text)] flex items-center gap-1.5">
-							<span class="truncate">{u.username}</span>
-							{#if u.isAdmin}<span class="shrink-0 rounded-full bg-[var(--color-accent-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-accent)]">admin</span>{/if}
-							{#if u.id === data.meId}<span class="shrink-0 text-[10px] text-[var(--color-text-muted)]">you</span>{/if}
-						</p>
-						<p class="text-xs text-[var(--color-text-muted)] tabular-nums">
-							{u.meals} meals · {u.workouts} workouts · {u.photos} photos{#if u.lastActive} · active {fmtDate(u.lastActive)}{/if}
-						</p>
-					</div>
-					<Icon name="chevron-right" size={16} class="shrink-0 text-[var(--color-text-muted)]" />
-				</button>
-			{/each}
+	<div class="space-y-5">
+		<!-- Instance overview -->
+		<Card>
+			<h2 class="section-label mb-3">Instance</h2>
+			<div class="grid grid-cols-3 gap-3">
+				<StatCard label="Users" value={data.stats.users} />
+				<StatCard label="Meals" value={data.stats.meals} />
+				<StatCard label="Workouts" value={data.stats.workouts} />
+				<StatCard label="Photos" value={data.stats.photos} />
+				<StatCard label="Products" value={data.stats.products} />
+				<StatCard label="Catalog" value={data.stats.catalogProducts} />
+			</div>
+			<div class="mt-3 space-y-1 text-xs text-[var(--color-text-muted)]">
+				<p>Database {formatBytes(data.stats.dbBytes)} · Uploads {formatBytes(data.stats.uploadsBytes)}</p>
+				<p>
+					Photo encryption:
+					<span class={data.stats.photoEncryption ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'}>
+						{data.stats.photoEncryption ? 'enabled' : 'not configured'}
+					</span>
+					· Barcode cache: {data.stats.barcodeCache}
+				</p>
+				<p>App version {data.stats.appVersion}</p>
+			</div>
 		</Card>
 	</div>
 
-	<!-- Maintenance -->
-	<div>
-		<h2 class="section-label mb-2 px-1">Maintenance</h2>
-		<Card class="space-y-2">
-			{#each [{ action: '?/reseedCatalog', label: 'Re-seed product catalog' }, { action: '?/reseedPresets', label: 'Re-seed presets for all users' }, { action: '?/clearBarcodeCache', label: 'Clear barcode cache' }] as m (m.action)}
-				<form method="POST" action={m.action} use:enhance={maint}>
-					<Button type="submit" variant="secondary" full class="w-full justify-between">
-						{m.label}
-						<Icon name="chevron-right" size={16} />
-					</Button>
-				</form>
-			{/each}
-			<p class="pt-1 text-xs text-[var(--color-text-muted)]">All three are safe to run anytime — seeding is idempotent; clearing the barcode cache just forces fresh lookups.</p>
-		</Card>
+	<div class="space-y-5">
+		<!-- Users -->
+		<div>
+			<div class="flex items-center justify-between mb-2 px-1">
+				<h2 class="section-label">Users ({data.users.length})</h2>
+				<button type="button" onclick={() => (createOpen = true)} class="text-xs text-[var(--color-accent)]">Add user</button>
+			</div>
+			<Card padded={false} class="divide-y divide-[var(--color-border)]">
+				{#each data.users as u (u.id)}
+					<button type="button" onclick={() => openManage(u)} class="w-full text-left flex items-center gap-3 px-4 py-3 hover:bg-[var(--color-surface-alt)]">
+						<div class="flex-1 min-w-0">
+							<p class="text-sm text-[var(--color-text)] flex items-center gap-1.5">
+								<span class="truncate">{u.username}</span>
+								{#if u.isAdmin}<span class="shrink-0 rounded-full bg-[var(--color-accent-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-accent)]">admin</span>{/if}
+								{#if u.id === data.meId}<span class="shrink-0 text-[10px] text-[var(--color-text-muted)]">you</span>{/if}
+							</p>
+							<p class="text-xs text-[var(--color-text-muted)] tabular-nums">
+								{u.meals} meals · {u.workouts} workouts · {u.photos} photos{#if u.lastActive} · active {fmtDate(u.lastActive)}{/if}
+							</p>
+						</div>
+						<Icon name="chevron-right" size={16} class="shrink-0 text-[var(--color-text-muted)]" />
+					</button>
+				{/each}
+			</Card>
+		</div>
+
+		<!-- Maintenance -->
+		<div>
+			<h2 class="section-label mb-2 px-1">Maintenance</h2>
+			<Card class="space-y-2">
+				{#each [{ action: '?/reseedCatalog', label: 'Re-seed product catalog' }, { action: '?/reseedPresets', label: 'Re-seed presets for all users' }, { action: '?/clearBarcodeCache', label: 'Clear barcode cache' }] as m (m.action)}
+					<form method="POST" action={m.action} use:enhance={maint}>
+						<Button type="submit" variant="secondary" full class="w-full justify-between">
+							{m.label}
+							<Icon name="chevron-right" size={16} />
+						</Button>
+					</form>
+				{/each}
+				<p class="pt-1 text-xs text-[var(--color-text-muted)]">All three are safe to run anytime — seeding is idempotent; clearing the barcode cache just forces fresh lookups.</p>
+			</Card>
+		</div>
 	</div>
 </div>
 

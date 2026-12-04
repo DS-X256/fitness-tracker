@@ -20,15 +20,17 @@
 
 <PageHeader title="Plans" back="/workouts" actions={headerActions} />
 
-<div class="mx-auto max-w-md px-4 space-y-3">
+<div class="page grid grid-cols-1 gap-3 split:grid-cols-2">
 	{#if data.plans.length === 0}
-		<EmptyState
-			icon="dumbbell"
-			title="No plans yet"
-			description="Group exercises into a routine, then start it with one tap on workout day."
-		>
-			<Button href="/workouts/plans/new" variant="primary">Create a plan</Button>
-		</EmptyState>
+		<div class="split:col-span-2">
+			<EmptyState
+				icon="dumbbell"
+				title="No plans yet"
+				description="Group exercises into a routine, then start it with one tap on workout day."
+			>
+				<Button href="/workouts/plans/new" variant="primary">Create a plan</Button>
+			</EmptyState>
+		</div>
 	{:else}
 		{#each data.plans as plan (plan.id)}
 			<Card href={`/workouts/plans/${plan.id}`}>

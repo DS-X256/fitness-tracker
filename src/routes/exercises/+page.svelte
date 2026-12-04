@@ -92,9 +92,9 @@
 	{/snippet}
 </PageHeader>
 
-<div class="mx-auto max-w-md px-4 space-y-3">
+<div class="page grid grid-cols-1 gap-3 split:grid-cols-2">
 	{#if presentGroups.length > 0}
-		<div class="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4">
+		<div class="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 split:col-span-2">
 			<Chip selected={filter === null} onclick={() => (filter = null)}>All</Chip>
 			{#each presentGroups as g (g)}
 				<Chip selected={filter === g} onclick={() => (filter = g)}>{g}</Chip>
@@ -106,13 +106,15 @@
 	{/if}
 
 	{#if data.exercises.length === 0}
-		<EmptyState icon="dumbbell" title="No exercises yet" description="Add your first exercise to start tracking sets.">
-			<Button variant="primary" onclick={() => (addOpen = true)}>Add exercise</Button>
-		</EmptyState>
+		<div class="split:col-span-2">
+			<EmptyState icon="dumbbell" title="No exercises yet" description="Add your first exercise to start tracking sets.">
+				<Button variant="primary" onclick={() => (addOpen = true)}>Add exercise</Button>
+			</EmptyState>
+		</div>
 	{:else}
 		{#each grouped as section (section.key)}
 			{#if showHeaders}
-				<h2 class="section-label px-1 pt-1">{section.label}</h2>
+				<h2 class="section-label px-1 pt-1 split:col-span-2">{section.label}</h2>
 			{/if}
 			{#each section.items as ex (ex.id)}
 				<Card>
